@@ -110,9 +110,9 @@ public class Program
         }
         foreach(var status in abilityUsed.Statuses)
         {
-            if(status is TargetedStatus)
+            if(status is TargetedStatus tgtStatus)
             {
-                //add proper unit to UnitOfInterst
+                tgtStatus.UnitOfInterest = attackingUnit;
             }
 
             defendingUnit.Statuses.Add(status);
