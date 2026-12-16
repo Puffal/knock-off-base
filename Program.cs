@@ -641,16 +641,16 @@ public class Program
     
     public static bool CheckForValidAttack(Unit attackingUnit, Unit defendingUnit)
     {
+        //Check Targeted Statuses
+        var tgtStatuses = attackingUnit.Statuses.OfType<TargetedStatus>();
 
-        var isRageActive = attackingUnit.Statuses.FirstOrDefault(status => status.Name == "Rage");
+            var isRageActive = tgtStatuses.FirstOrDefault(status => status.Name == "Rage");
+            if (isRageActive != null) { return isRageActive.UnitOfInterest == defendingUnit; }
 
-        if (isRageActive != null) { return isRageActive.UnitOfInterest == defendingUnit;  }
+            //Fear doesnt do anything if target is Enraged. Fine for now, but keep in mind later
+            var isFearActive = tgtStatuses.FirstOrDefault(status => status.Name == "Fear");
+            if (isFearActive != null) { return isFearActive.UnitOfInterest != defendingUnit; }
 
-        var isFearActive = attackingUnit.Statuses.FirstOrDefault(status => status.Name == "Fear");
-
-        if (isFearActive != null) { return isFearActive.UnitOfInterest != defendingUnit; }
-
-        else return true;
+        return true;
     }
-
 }
