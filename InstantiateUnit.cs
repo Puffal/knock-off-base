@@ -5,14 +5,14 @@ public class InstantiateUnit
 {
     public static Unit CreatePrincess()
     {
-        var flareShot = new Ability("Flare Shot", 15, 3, 1, AbilityType.Rigid, new List<IStatus>() { StatusEffect.SlowStatus });
-        var flareSpread = new Ability("Flare Spread", 20, 5, 1, AbilityType.Rigid, new List<IStatus>() { StatusEffect.SlowStatus });
-        var firemorph = new Ability("Firemorph", 0, 3, 1, AbilityType.Targeted, new List<IStatus>() { StatusEffect.VulnerableStatus, StatusEffect.SilenceStatus});
-        var flameWall = new Ability("Flame Wall", 5, 6, 1, AbilityType.Flexible, new List<IStatus>() { StatusEffect.SlowStatus });
+        var flareShot = new Ability("Flare Shot", 15, 3, 1, AbilityType.Rigid, new List<IStatus>() { StatusEffect.CreateSlowStatus() });
+        var flareSpread = new Ability("Flare Spread", 20, 5, 1, AbilityType.Rigid, new List<IStatus>() { StatusEffect.CreateSlowStatus() });
+        var firemorph = new Ability("Firemorph", 0, 3, 1, AbilityType.Targeted, new List<IStatus>() { StatusEffect.CreateVulnerableStatus(), StatusEffect.CreateSilenceStatus()});
+        var flameWall = new Ability("Flame Wall", 5, 6, 1, AbilityType.Flexible, new List<IStatus>() { StatusEffect.CreateSlowStatus() });
         //Needs:
         // -way to keep track of duration
         // -way to proc when it activates 10 damage + burn for entering wall
-        var princessCrush = new Ability("Princess Crush", 30, 2, 1, AbilityType.RigidMovelinked, new List<IStatus> { StatusEffect.SlowStatus });
+        var princessCrush = new Ability("Princess Crush", 30, 2, 1, AbilityType.RigidMovelinked, new List<IStatus> { StatusEffect.CreateSlowStatus() });
         //Needs:
         // -to keep track of duration
         // -check if enemy has burn to activate special burn explosion
@@ -21,7 +21,7 @@ public class InstantiateUnit
 
     public static Unit CreatePenguin()
     {
-        var snowballThrow = new Ability("Snowball Throw", 15, 4, 1, AbilityType.Targeted, new List<IStatus> { StatusEffect.SlowStatus, StatusEffect.FreezeStatus });
+        var snowballThrow = new Ability("Snowball Throw", 15, 4, 1, AbilityType.Targeted, new List<IStatus> { StatusEffect.CreateSlowStatus(), StatusEffect.CreateFreezeStatus() });
         //Needs:
         // -probability check for status effects
 
@@ -30,7 +30,7 @@ public class InstantiateUnit
 
     public static Unit CreateHero()
     {
-        var axeSwing = new Ability("Axe Swing", 20, 1, 1, AbilityType.Melee, new List<IStatus> { StatusEffect.RageStatus});
+        var axeSwing = new Ability("Axe Swing", 20, 1, 1, AbilityType.Melee, new List<IStatus> { StatusEffect.CreateRageStatus()});
         var waveBuster = new Ability("Wave Buster", 12, 3, 1, AbilityType.Targeted, new List<IStatus>());
         var tsunamiBuster = new Ability("Tsunami Buster", 20, 5, 1, AbilityType.Targeted, new List<IStatus>());
         //Needs:
@@ -88,10 +88,10 @@ public class InstantiateUnit
         //Needs:
         // -increase of speed when attack is used
         // -increase of multihit whenever speed is increased
-        var shockets = new Ability("Shockets!!", 15, 5, 1, AbilityType.Rigid, new List<IStatus>() { StatusEffect.SlowStatus});
+        var shockets = new Ability("Shockets!!", 15, 5, 1, AbilityType.Rigid, new List<IStatus>() { StatusEffect.CreateSlowStatus()});
         //Needs:
         // -need way to increase damage if used in succession (attack chains onto nearby enemies)
-        var shockticSpikes = new Ability("Shocktic Spikes", 5, 3, 1, AbilityType.Flexible, new List<IStatus>() { StatusEffect.RootStatus });
+        var shockticSpikes = new Ability("Shocktic Spikes", 5, 3, 1, AbilityType.Flexible, new List<IStatus>() { StatusEffect.CreateRootStatus() });
         var nimbus = new Ability("Nimbus", 30, 99, 1, AbilityType.Targeted, new List<IStatus>());
         //Needs:
         // -increase in damage based off of how far enemy is, needs an input from calculator Operator (me)
